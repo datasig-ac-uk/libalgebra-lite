@@ -111,7 +111,7 @@ endif ()
 
 configure_file(cmake/config.h.in config.h NO_SOURCE_PERMISSIONS @ONLY)
 
-
+if(PROJECT_IS_TOP_LEVEL)
 
 install(TARGETS Libalgebra_lite
         EXPORT Libalgebra_liteTargets
@@ -166,6 +166,8 @@ install(FILES
         DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/Libalgebra_lite
         COMPONENT Development
         )
+
+endif()
 
 if(CMAKE_IS_TOP_LEVEL OR LIBALGEBRA_LITE_BUILD_TESTS)
     enable_testing()
